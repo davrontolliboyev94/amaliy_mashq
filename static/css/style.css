@@ -1,0 +1,175 @@
+/* Global reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: linear-gradient(120deg, #fef9f3, #ffe3e0);
+    color: #333;
+    overflow-x: hidden;
+}
+
+/* Header */
+header {
+    background: #fff;
+    padding: 15px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    transition: all 0.3s ease;
+}
+
+header h1 {
+    font-size: 28px;
+    background: linear-gradient(to right, #ff4c3b, #ff8a3b);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+nav a {
+    text-decoration: none;
+    color: #333;
+    margin-left: 25px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #ff4c3b;
+    transform: scale(1.1);
+}
+
+/* Hero section */
+.hero {
+    background: url("{% static 'images/hero.jpg' %}") center/cover no-repeat;
+    color: #fff;
+    text-align: center;
+    padding: 120px 20px;
+    animation: fadeIn 2s ease-in;
+}
+
+.hero h2 {
+    font-size: 48px;
+    margin-bottom: 15px;
+    animation: slideUp 1.5s ease-out;
+}
+
+.hero p {
+    font-size: 20px;
+    margin-bottom: 30px;
+    animation: slideUp 2s ease-out;
+}
+
+.btn-main {
+    background: linear-gradient(90deg, #ff4c3b, #ff8a3b);
+    color: #fff;
+    padding: 15px 30px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+
+.btn-main:hover {
+    background: linear-gradient(90deg, #e04336, #ff6f3b);
+    transform: scale(1.05);
+}
+
+/* Product Grid */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    padding: 50px;
+}
+
+.card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.08);
+    overflow: hidden;
+    transition: transform 0.4s, box-shadow 0.4s;
+    animation: fadeIn 1s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 12px 25px rgba(0,0,0,.15);
+}
+
+.card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.card img:hover {
+    transform: scale(1.1);
+}
+
+.card h3 {
+    font-size: 18px;
+    margin: 10px;
+    color: #333;
+    text-align: center;
+}
+
+.price {
+    margin: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #ff4c3b;
+    text-align: center;
+}
+
+.btn-card {
+    display: block;
+    text-align: center;
+    background: #ff4c3b;
+    color: #fff;
+    padding: 10px;
+    margin: 15px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+
+.btn-card:hover {
+    background: #e04336;
+    transform: scale(1.05);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #fff;
+    box-shadow: 0 -2px 8px rgba(0,0,0,0.05);
+    margin-top: 40px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+    .hero h2 { font-size: 36px; }
+    .hero p { font-size: 16px; }
+}

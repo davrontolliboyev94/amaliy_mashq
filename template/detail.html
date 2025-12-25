@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="display:flex; justify-content:center; padding:40px;">
+    <div style="max-width:600px; background:#fff; padding:30px; border-radius:12px; box-shadow:0 5px 20px rgba(0,0,0,.08);">
+        <img src="{{ product.image }}" style="width:100%; border-radius:10px; object-fit:cover; height:350px;">
+        <h2 style="margin-top:20px; color:#ff4c3b;">{{ product.name }}</h2>
+        <h3>{{ product.price }} so'm</h3>
+        <p style="margin-top:15px;">{{ product.description }}</p>
+        <a href="{% url 'add_to_cart' product.id %}" style="display:block; text-align:center; margin-top:20px; background:#ff4c3b; color:#fff; padding:12px; border-radius:10px; text-decoration:none;">🛒 Savatga qo‘shish</a>
+        <a href="{% url 'order' product.id %}" style="display:block; text-align:center; margin-top:15px; background:#333; color:#fff; padding:12px; border-radius:10px; text-decoration:none;">📦 Buyurtma berish</a>
+    </div>
+</div>
+{% endblock %}
